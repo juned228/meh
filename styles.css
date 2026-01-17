@@ -1,0 +1,1139 @@
+/* WA Tools Pro - Styles */
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+    --wa-primary: #00a884;
+    --wa-primary-dark: #008f72;
+    --wa-primary-light: #25d366;
+    --wa-bg-dark: #111b21;
+    --wa-bg-panel: #202c33;
+    --wa-bg-header: #1f2c33;
+    --wa-text-primary: #e9edef;
+    --wa-text-secondary: #8696a0;
+    --wa-border: #2a3942;
+    --wa-hover: #2a3942;
+    --wa-success: #25d366;
+    --wa-warning: #f7b928;
+    --wa-error: #ea4335;
+    --wa-info: #53bdeb;
+}
+
+/* ============================================
+   Main Container
+   ============================================ */
+#wa-tools-container {
+    position: fixed;
+    top: 59px;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13px;
+    color: var(--wa-text-primary);
+    background: var(--wa-bg-panel);
+    border-bottom: 1px solid var(--wa-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#wa-tools-container * {
+    box-sizing: border-box;
+}
+
+#wa-tools-container.minimized .wa-tools-content {
+    display: none;
+}
+
+/* ============================================
+   Toolbar / Tab Navigation
+   ============================================ */
+.wa-tools-toolbar {
+    display: flex;
+    align-items: center;
+    background: var(--wa-bg-header);
+    border-bottom: 1px solid var(--wa-border);
+    padding: 0 10px;
+    cursor: move;
+    user-select: none;
+}
+
+/* Drag Handle */
+.wa-tools-toolbar::before {
+    content: '⋮⋮';
+    color: var(--wa-text-secondary);
+    font-size: 14px;
+    margin-right: 10px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+.wa-tools-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--wa-text-secondary);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.wa-tools-tab:hover {
+    color: var(--wa-text-primary);
+    background: var(--wa-hover);
+}
+
+.wa-tools-tab.active {
+    color: var(--wa-primary);
+    border-bottom-color: var(--wa-primary);
+}
+
+.wa-tools-tab svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.wa-tools-minimize {
+    margin-left: auto;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--wa-text-secondary);
+    transition: color 0.2s;
+}
+
+.wa-tools-minimize:hover {
+    color: var(--wa-text-primary);
+}
+
+/* ============================================
+   Content Area
+   ============================================ */
+.wa-tools-content {
+    display: flex;
+    flex-direction: column;
+    background: var(--wa-bg-panel);
+    max-height: 400px;
+    overflow: hidden;
+}
+
+.wa-tools-panels {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    overflow-x: auto;
+}
+
+.wa-tools-panel {
+    display: none;
+}
+
+.wa-tools-panel.active {
+    display: block;
+}
+
+/* ============================================
+   Validator Panel
+   ============================================ */
+.wa-validator-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Number Generator */
+.wa-number-generator {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 180px;
+}
+
+.wa-panel-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--wa-primary);
+    font-size: 14px;
+}
+
+.wa-form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.wa-form-group label {
+    width: 50px;
+    color: var(--wa-text-secondary);
+    font-size: 12px;
+}
+
+.wa-form-group input {
+    flex: 1;
+    padding: 6px 10px;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    font-size: 12px;
+    width: 80px;
+}
+
+.wa-form-group input:focus {
+    outline: none;
+    border-color: var(--wa-primary);
+}
+
+/* Target Check Number */
+.wa-target-numbers {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+.wa-target-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.wa-number-list {
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.wa-number-item {
+    padding: 4px 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--wa-primary-light);
+    border-bottom: 1px solid var(--wa-border);
+}
+
+.wa-number-item:last-child {
+    border-bottom: none;
+}
+
+.wa-number-item:hover {
+    background: var(--wa-hover);
+}
+
+/* Checker Target */
+.wa-checker-target {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 220px;
+}
+
+.wa-form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.wa-form-inline {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wa-form-inline label {
+    color: var(--wa-text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.wa-form-inline input,
+.wa-form-inline select {
+    width: 70px;
+    padding: 4px 8px;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    font-size: 11px;
+}
+
+.wa-form-inline select {
+    width: auto;
+    cursor: pointer;
+}
+
+.wa-form-inline span {
+    color: var(--wa-text-secondary);
+    font-size: 11px;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.wa-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wa-btn-primary {
+    background: var(--wa-primary);
+    color: white;
+}
+
+.wa-btn-primary:hover {
+    background: var(--wa-primary-dark);
+}
+
+.wa-btn-secondary {
+    background: var(--wa-bg-panel);
+    color: var(--wa-text-primary);
+    border: 1px solid var(--wa-border);
+}
+
+.wa-btn-secondary:hover {
+    background: var(--wa-hover);
+}
+
+.wa-btn-success {
+    background: var(--wa-success);
+    color: white;
+}
+
+.wa-btn-warning {
+    background: var(--wa-warning);
+    color: #111;
+}
+
+.wa-btn-danger {
+    background: var(--wa-error);
+    color: white;
+}
+
+.wa-btn-sm {
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+.wa-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   Data Table
+   ============================================ */
+.wa-data-section {
+    border-top: 1px solid var(--wa-border);
+    padding: 10px 15px;
+    background: var(--wa-bg-dark);
+}
+
+.wa-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.wa-table-actions .wa-search {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wa-table-actions .wa-search input {
+    padding: 5px 10px;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    font-size: 12px;
+    width: 150px;
+}
+
+.wa-data-table-container {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+}
+
+.wa-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.wa-data-table th {
+    background: var(--wa-bg-header);
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--wa-text-secondary);
+    border-bottom: 1px solid var(--wa-border);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.wa-data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--wa-border);
+    color: var(--wa-text-primary);
+}
+
+.wa-data-table tr:hover td {
+    background: var(--wa-hover);
+}
+
+.wa-data-table .number-cell {
+    font-family: monospace;
+    color: var(--wa-primary-light);
+}
+
+.wa-data-table .status-valid {
+    color: var(--wa-success);
+}
+
+.wa-data-table .status-invalid {
+    color: var(--wa-error);
+}
+
+.wa-data-table .status-pending {
+    color: var(--wa-warning);
+}
+
+.wa-data-table .status-checking {
+    color: var(--wa-info);
+}
+
+/* ============================================
+   Message Panel
+   ============================================ */
+.wa-message-panel {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.wa-message-editor {
+    flex: 1;
+    min-width: 300px;
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.wa-message-editor textarea {
+    width: 100%;
+    height: 120px;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    padding: 10px;
+    font-size: 13px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.wa-message-editor textarea:focus {
+    outline: none;
+    border-color: var(--wa-primary);
+}
+
+.wa-message-options {
+    min-width: 200px;
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.wa-message-stats {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--wa-bg-panel);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--wa-text-secondary);
+}
+
+/* ============================================
+   Extra Tools Panel
+   ============================================ */
+.wa-extra-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.wa-tool-card {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.wa-tool-card:hover {
+    border-color: var(--wa-primary);
+    transform: translateY(-2px);
+}
+
+.wa-tool-card svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--wa-primary);
+    margin-bottom: 8px;
+}
+
+.wa-tool-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    color: var(--wa-text-primary);
+}
+
+.wa-tool-card p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--wa-text-secondary);
+}
+
+/* ============================================
+   Info Panel
+   ============================================ */
+.wa-info-panel {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+}
+
+.wa-info-panel h3 {
+    margin: 0 0 15px 0;
+    color: var(--wa-primary);
+}
+
+.wa-info-panel p {
+    margin: 0 0 10px 0;
+    color: var(--wa-text-secondary);
+    line-height: 1.5;
+}
+
+.wa-info-panel .version {
+    font-family: monospace;
+    color: var(--wa-text-primary);
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+#wa-tools-container ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+#wa-tools-container ::-webkit-scrollbar-track {
+    background: var(--wa-bg-dark);
+}
+
+#wa-tools-container ::-webkit-scrollbar-thumb {
+    background: var(--wa-border);
+    border-radius: 3px;
+}
+
+#wa-tools-container ::-webkit-scrollbar-thumb:hover {
+    background: var(--wa-text-secondary);
+}
+
+/* ============================================
+   Progress Bar
+   ============================================ */
+.wa-progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--wa-bg-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.wa-progress-bar .progress {
+    height: 100%;
+    background: var(--wa-primary);
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   Toast Notifications
+   ============================================ */
+.wa-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: var(--wa-bg-header);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    color: var(--wa-text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+}
+
+.wa-toast.success {
+    border-left: 4px solid var(--wa-success);
+}
+
+.wa-toast.error {
+    border-left: 4px solid var(--wa-error);
+}
+
+.wa-toast.warning {
+    border-left: 4px solid var(--wa-warning);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   Checkbox
+   ============================================ */
+.wa-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.wa-checkbox input {
+    display: none;
+}
+
+.wa-checkbox .checkmark {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--wa-border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.wa-checkbox input:checked+.checkmark {
+    background: var(--wa-primary);
+    border-color: var(--wa-primary);
+}
+
+.wa-checkbox input:checked+.checkmark::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+}
+
+/* ============================================
+   Loading Spinner
+   ============================================ */
+.wa-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--wa-border);
+    border-top-color: var(--wa-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+.wa-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+}
+
+.wa-modal {
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.wa-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--wa-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wa-modal-header h3 {
+    margin: 0;
+    color: var(--wa-text-primary);
+}
+
+.wa-modal-close {
+    background: none;
+    border: none;
+    color: var(--wa-text-secondary);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.wa-modal-close:hover {
+    color: var(--wa-text-primary);
+}
+
+.wa-modal-body {
+    padding: 20px;
+}
+
+.wa-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--wa-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ============================================
+   Number Input Section
+   ============================================ */
+.wa-number-input-section {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 220px;
+}
+
+.wa-number-input-section textarea,
+#numbers-textarea {
+    width: 100%;
+    height: 100px;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    padding: 10px;
+    font-size: 12px;
+    font-family: monospace;
+    resize: vertical;
+}
+
+.wa-number-input-section textarea:focus {
+    outline: none;
+    border-color: var(--wa-primary);
+}
+
+/* ============================================
+   MultiWA Styles
+   ============================================ */
+.wa-multiwa-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.wa-multiwa-info {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 280px;
+}
+
+.wa-multiwa-info h3 {
+    margin: 0 0 10px 0;
+    color: var(--wa-primary);
+}
+
+.wa-multiwa-info p {
+    margin: 0;
+    color: var(--wa-text-secondary);
+    font-size: 12px;
+}
+
+.wa-sessions-list {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 280px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.wa-session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--wa-border);
+    transition: background 0.2s;
+}
+
+.wa-session-item:last-child {
+    border-bottom: none;
+}
+
+.wa-session-item:hover {
+    background: var(--wa-hover);
+}
+
+.wa-session-item.current {
+    background: rgba(0, 168, 132, 0.1);
+    border-left: 3px solid var(--wa-primary);
+}
+
+.wa-session-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wa-session-name {
+    font-weight: 500;
+    color: var(--wa-text-primary);
+    font-size: 13px;
+}
+
+.wa-session-status {
+    font-size: 11px;
+    color: var(--wa-text-secondary);
+}
+
+.wa-session-status.active {
+    color: var(--wa-success);
+}
+
+.wa-session-badge {
+    background: var(--wa-primary);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* ============================================
+   Extra Tools Container
+   ============================================ */
+.wa-extra-tools-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 400px;
+}
+
+.wa-extra-tool-item {
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.wa-tool-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.wa-tool-header:hover {
+    background: var(--wa-hover);
+}
+
+.wa-tool-header svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--wa-primary);
+    flex-shrink: 0;
+}
+
+.wa-tool-info {
+    flex: 1;
+}
+
+.wa-tool-info h4 {
+    margin: 0;
+    font-size: 13px;
+    color: var(--wa-text-primary);
+}
+
+.wa-tool-info p {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: var(--wa-text-secondary);
+}
+
+.wa-tool-settings {
+    padding: 12px 15px;
+    border-top: 1px solid var(--wa-border);
+    background: var(--wa-bg-panel);
+}
+
+.wa-tool-settings .wa-form-group {
+    margin-bottom: 10px;
+}
+
+.wa-tool-settings .wa-form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.wa-tool-settings textarea {
+    width: 100%;
+    height: 60px;
+    background: var(--wa-bg-dark);
+    border: 1px solid var(--wa-border);
+    border-radius: 4px;
+    color: var(--wa-text-primary);
+    padding: 8px;
+    font-size: 12px;
+    resize: vertical;
+}
+
+/* Toggle Switch */
+.wa-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.wa-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.wa-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--wa-border);
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.wa-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.wa-switch input:checked+.wa-slider {
+    background-color: var(--wa-primary);
+}
+
+.wa-switch input:checked+.wa-slider:before {
+    transform: translateX(20px);
+}
+
+/* ============================================
+   Resize Handle
+   ============================================ */
+.wa-resize-handle {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--wa-bg-header);
+    cursor: ns-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wa-text-secondary);
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.wa-resize-handle:hover {
+    opacity: 1;
+    background: var(--wa-hover);
+}
+
+/* Resizable container */
+#wa-tools-container {
+    overflow: hidden;
+    min-height: 50px;
+}
+
+#wa-tools-container .wa-tools-content {
+    overflow-y: auto;
+    height: calc(100% - 50px);
+}
+
+/* ============================================
+   Dropdown Menu
+   ============================================ */
+.wa-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Ensure dropdown is visible */
+.wa-data-section {
+    overflow: visible !important;
+}
+
+/* ============================================
+   Rainbow Success Animation
+   ============================================ */
+@keyframes rainbow-glow {
+    0% {
+        box-shadow: 0 0 50px rgba(255, 0, 0, 0.5) inset;
+        border: 8px solid red;
+    }
+
+    15% {
+        box-shadow: 0 0 50px rgba(255, 165, 0, 0.5) inset;
+        border: 8px solid orange;
+    }
+
+    30% {
+        box-shadow: 0 0 50px rgba(255, 255, 0, 0.5) inset;
+        border: 8px solid yellow;
+    }
+
+    45% {
+        box-shadow: 0 0 50px rgba(0, 128, 0, 0.5) inset;
+        border: 8px solid green;
+    }
+
+    60% {
+        box-shadow: 0 0 50px rgba(0, 0, 255, 0.5) inset;
+        border: 8px solid blue;
+    }
+
+    75% {
+        box-shadow: 0 0 50px rgba(75, 0, 130, 0.5) inset;
+        border: 8px solid indigo;
+    }
+
+    100% {
+        box-shadow: 0 0 50px rgba(238, 130, 238, 0.5) inset;
+        border: 8px solid violet;
+    }
+}
+
+.wa-rainbow-effect {
+    animation: rainbow-glow 1s linear;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 99999;
+    box-sizing: border-box;
+}
+
+.wa-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--wa-bg-panel);
+    border: 1px solid var(--wa-border);
+    border-radius: 6px;
+    min-width: 180px;
+    z-index: 1000;
+    /* Increased z-index */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    margin-top: 4px;
+}
+
+.wa-dropdown-menu.show {
+    display: block;
+}
+
+.wa-dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--wa-text-primary);
+    transition: background 0.2s;
+}
+
+.wa-dropdown-item:hover {
+    background: var(--wa-hover);
+}
+
+.wa-dropdown-item:first-child {
+    border-radius: 6px 6px 0 0;
+}
+
+.wa-dropdown-item:last-child {
+    border-radius: 0 0 6px 6px;
+}
